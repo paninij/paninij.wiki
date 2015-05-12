@@ -12,7 +12,7 @@ The following is a list of requirements and steps for setting up the Eclipse Dev
 3. Ensure maven works from your command line.
 
 ## Importing the Project
-1. Fetch the master branch from the git repository located at: https://github.com/dwtj/panini.git
+1. Fetch the master branch from the git repository located at: https://github.com/hridesh/panini
 2. From the command line in the folder to which the repository was downloaded, execute the following commands:
 
       `mvn clean install`  
