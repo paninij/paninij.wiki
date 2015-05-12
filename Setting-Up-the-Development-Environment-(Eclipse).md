@@ -18,12 +18,12 @@ The following is a list of requirements and steps for setting up the Eclipse Dev
       `mvn clean install`  
       `mvn eclipse:eclipse`
 
-3. In Eclipse, go to `file->import->General->Existing Projects into Workspace`, using the repository directory as the project location.
+3. In Eclipse, go to `file->import->Maven->Existing Maven Projects`, using the repository directory as the project location. Be sure both projects are checked when importing. (capsule-generation and examples)
 
 ## Project Configuration
 For the examples to work the annotation processor must be enabled.
 
-1. Right click on the `examples` project in Eclipse and choose `Properties`
+1. Right click on the `panini` project in Eclipse and choose `Properties`
 2. Go to `Java Compiler->Annotation Processing` and check "Enable project specific settings", "Enable annotation processing" and "Enable processing in editor."
 3. Go to `Java Compiler->Annotation Processing->Factory Path` and check "Enable project specific settings".
 4. Click "Add JARs..." and choose `capsule-generation->target->capsule-generation-0.0.1-SNAPSHOT.jar`
