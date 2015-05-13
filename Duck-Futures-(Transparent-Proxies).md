@@ -36,6 +36,8 @@ Duck Futures _extend_ the class of the object that they're wrapping. This introd
 * Primitives cannot be overridden (Thus preventing polymorphism)
 * Access to public fields on a transparent future cannot be blocked when necessary
 
+These extended ducks are also added to the package of the object they're proxying for. This introduces problems with trying to create futures for classes which are package protected.
+
 # Potential Solutions
 
 ## Inheritance
@@ -63,4 +65,15 @@ Project Lombok is not appealing to us on the outside. However, the source of Pro
 
 If this route is to be taken, then `@PaniniJ` would now only target those specific compilers, and would be tied to versions of those compilers.
 
+## Case-by-case
+
+Futures could be handled depending on the type of the wrapped result.
+
+* Primitives could either be automatically blocked, or we can throw a compiler error.
+* Common Final classes, such as Integer and String could have their own implementation - the PaniniJ project already does this and @PaniniJ does this with String
+* Uncommon Final Classes
+
+## Watch how result is used
+
+If we could look closer at the source code inside the methods (outside of the scope of annotation processing), we could watch how and when the future is used (IE: What methods are being invoked). In this fashion, we could automatically generate a custom duck for the result object with the blocking methods.
 
