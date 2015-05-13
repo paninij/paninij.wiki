@@ -21,10 +21,20 @@ The following is a list of requirements and steps for setting up the Eclipse Dev
 3. In Eclipse, go to `file->import->Maven->Existing Maven Projects`, using the repository directory as the project location. Be sure both projects are checked when importing. (capsule-generation and examples)
 
 ## Project Configuration
-For the examples to work the annotation processor must be enabled.
 
-1. Right click on the `panini` project in Eclipse and choose `Properties`
-2. Go to `Java Compiler->Annotation Processing` and check "Enable project specific settings", "Enable annotation processing" and "Enable processing in editor."
-3. Go to `Java Compiler->Annotation Processing->Factory Path` and check "Enable project specific settings".
-4. Click "Add JARs..." and choose `capsule-generation->target->capsule-generation-0.0.1-SNAPSHOT.jar`
-5. Click "Apply", the project will rebuild
+### Update the Maven Project
+1. Right click on the `panini` project in Eclipse and choose `Maven->Update Maven Project`
+2. Check `panini` and the two sub-projects: `capsule-generation` and `examples`
+3. Click OK
+
+### Add the generated source folder to build path
+1. Right click on the `example` project in Eclipse and choose `Properties`
+2. Go to `Java Build Path` and click `Add Folder`.
+3. Check `generated-src/actual` (do not check `generated-src` or `generated-src/expected`) and click OK.
+
+### Run Maven Clean and Install
+1. Right click on the `panini` project in Eclipse and choose `Run As->Maven Clean`
+2. After the clean is complete, right click on the `panini` project and choose `Run As->Maven Install`
+
+
+
