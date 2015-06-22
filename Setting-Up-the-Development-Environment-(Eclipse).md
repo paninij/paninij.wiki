@@ -3,38 +3,48 @@ The following is a list of requirements and steps for setting up the Eclipse Dev
 
 ## Prerequisites
 ### Eclipse
-1. Download Eclipse. We recommend http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/lunasr2 as it comes with both Maven and Git pre-installed.
-2. Install Eclipse to the desired location.
+1. Download and install Eclipse.
 
 ### Maven
 1. Download the current stable version of Maven for your OS, here: https://maven.apache.org/download.cgi
-2. Follow any steps for installing and setting it up on your machine.
-3. Ensure maven works from your command line.
+2. Follow any steps for installing and setting it up on your machine
+3. Ensure maven works from your command line by typing `mvn --version`
 
-## Importing the Project
-1. Fetch the master branch from the git repository located at: https://github.com/hridesh/panini
-2. From the command line in the folder to which the repository was downloaded, execute the following commands:
+### Git
+1. Download git: https://git-scm.com/downloads
+2. Follow any steps for installing and setting it up on your machine
+3. Ensure git works from your command line by typing `git --version`
 
-      `mvn clean install`  
-      `mvn eclipse:eclipse`
+## Setup
+1. Go to your eclipse workspace directory in the command line
+2. Git clone the master branch from https://github.com/hridesh/panini by running `git clone https://github.com/hridesh/panini.git`
+3. Open eclipse
+4. Import the recently cloned project: `File->Import->Maven->Existing Maven Projects`
+5. Root Direction should be the `at-paninij` folder in your workspace directory
+6. Make sure all projects are checked (There should be six projects: at-paninij, code-gen, runtime, tests, examples, benchmarks)
+7. Click `finish`
+8. There will be some errors in the examples and tests directories
+9. Right click on the main project `at-paninij` and click `Run As->Maven->Maven clean`. Let the `clean` goal complete
+10. Right click the main project `at-paninij` and click `Run As->Maven->Maven install`. Let the `install` goal complete
+11. Right click on the `examples` project and click `Properties->Java Build Path->Source Tab->Add Folder->target/generated-sources`
+12. Right click on the `tests` project and click `Properties->Java Build Path->Source Tab->Add Folder->target/generated-test-sources`
+13. Right click on the `at-paninij` project and click `Maven->Update Project...`. Check all boxes for `at-paninij` and click `OK`.
 
-3. In Eclipse, go to `file->import->Maven->Existing Maven Projects`, using the repository directory as the project location. Be sure both projects are checked when importing. (capsule-generation and examples)
+## How to run the code generator
+Code generation for the examples and tests are run through maven.
 
-## Project Configuration
+1. Right click on the `at-paninij` project, and choose `Run As->Maven clean`
+2. Let the clean finish
+3. Right click on the project and choose `Run As->Maven install`
+4. Let the install finish (will take longer than `clean`)
+5. Right click on the `at-paninij` project and choose `Maven->Update Project...`
 
-### Update the Maven Project
-1. Right click on the `panini` project in Eclipse and choose `Maven->Update Maven Project`
-2. Check `panini` and the two sub-projects: `capsule-generation` and `examples`
-3. Click OK
+**Note**: It is suggested to combine the `mvn clean` and `mvn install` commands by creating a custom run configuration. See below for instructions.
 
-### Add the generated source folder to build path
-1. Right click on the `example` project in Eclipse and choose `Properties`
-2. Go to `Java Build Path` and click `Add Folder`.
-3. Check `generated-src/actual` (do not check `generated-src` or `generated-src/expected`) and click OK.
-
-### Run Maven Clean and Install
-1. Right click on the `panini` project in Eclipse and choose `Run As->Maven Clean`
-2. After the clean is complete, right click on the `panini` project and choose `Run As->Maven Install`
-
-
-
+### Add custom run configuration
+1. Right click on `at-paninij` project and choose `Run As->Run Configurations`
+2. Right click Maven Build and choose `New`
+3. Give your run configuration a name
+4. Enter Path to at-paninij workspace for the `Base directory` field
+5. Enter `clean install -e` for the `Goals` field. The `-e` flag enables extra debug messages.
+6. Click `Apply`. You can now run your custom configuration. Make sure to run `Update Project` after running a clean install
