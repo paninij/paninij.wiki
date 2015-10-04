@@ -41,6 +41,6 @@ The three dimensions above affect various parts of the code generation. Importan
 ## Definitions
 ### Duckable
 
-1. Is fully extendable (This excludes: final classes, classes with final methods, interfaces, primitives, arrays)
+1. Is fully extendable (This excludes: final classes, classes with final methods, interfaces, primitives, arrays, and classes without a no-arg constructor (see #46))
 2. Can delegate to every method (This excludes: Classes in java or javax package when they have package-protected methods)
 3. Fields cannot be accessed outside of an instanced class (This excludes static methods on a class which access it's protected/private variables, any class with public or protected variables.)
